@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Reference Table — Suman Akkisetty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090F; --surface:#0D111A; --surface2:#131826; --line:#1E2536;
+  --ink:#E8EAF2; --ink2:#98A1B8; --ink3:#5F6980;
+  --indigo:#6366F1; --indigo-dim:#4F46E5; --indigo-soft:rgba(99,102,241,.14);
+  --az:#38BDF8; --dp:#4ADE80; --dn:#A78BFA; --tk:#FBBF24; --cs:#2DD4BF; --ai:#FB7185; --pm:#F472B6;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --chip-ink:#07090F; --sec-ink:#C7C9FF; --def:#C9CFDF; --mark:rgba(99,102,241,.32); --mark-ink:#fff;
+  --hdr-a:#0A0E17; --hdr-b:#07090F; --thead:#101623;
+}
+html[data-theme="light"]{
+  --bg:#FBFBFD; --surface:#FFFFFF; --surface2:#F4F5F9; --line:#E3E6EF;
+  --ink:#141824; --ink2:#5A6379; --ink3:#8A93A8;
+  --indigo:#4F46E5; --indigo-dim:#4338CA; --indigo-soft:rgba(79,70,229,.10);
+  --az:#0369A1; --dp:#15803D; --dn:#6D28D9; --tk:#A16207; --cs:#0F766E; --ai:#BE123C; --pm:#BE185D;
+  --chip-ink:#FFFFFF; --sec-ink:#4338CA; --def:#39415A; --mark:rgba(79,70,229,.20); --mark-ink:#1E1B4B;
+  --hdr-a:#F4F5F9; --hdr-b:#FBFBFD; --thead:#F4F5F9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+
+/* ── Header ── */
+.hdr{border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--hdr-a) 0%,var(--hdr-b) 100%);padding:28px 20px 22px}
+.hdr-in{max-width:1400px;margin:0 auto}
+.hdr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.tgl{display:inline-flex;align-items:center;gap:7px;flex-shrink:0;background:var(--surface);
+     border:1px solid var(--line);color:var(--ink2);font-family:var(--mono);font-size:11px;
+     letter-spacing:.08em;text-transform:uppercase;padding:8px 13px;border-radius:8px;cursor:pointer;
+     transition:all .15s;margin-top:2px}
+.tgl:hover{border-color:var(--indigo);color:var(--ink)}
+.tgl svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tgl .sun{display:none}
+html[data-theme="light"] .tgl .sun{display:block}
+html[data-theme="light"] .tgl .moon{display:none}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--indigo);margin-bottom:8px}
+h1{font-size:26px;font-weight:600;letter-spacing:-.02em;margin-bottom:5px}
+.sub{color:var(--ink2);font-size:13.5px}
+
+/* ── Controls ── */
+.ctrl{max-width:1400px;margin:0 auto;padding:20px 20px 0}
+.searchwrap{position:relative;margin-bottom:14px}
+.searchwrap svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--ink3);pointer-events:none}
+#q{width:100%;padding:13px 46px 13px 44px;font-family:var(--sans);font-size:15px;color:var(--ink);
+   background:var(--surface);border:1px solid var(--line);border-radius:10px;outline:none;transition:border-color .15s,box-shadow .15s}
+#q::placeholder{color:var(--ink3)}
+#q:focus{border-color:var(--indigo);box-shadow:0 0 0 3px var(--indigo-soft)}
+.clr{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--ink3);
+     font-size:19px;cursor:pointer;padding:4px 9px;border-radius:6px;line-height:1;display:none}
+.clr:hover{color:var(--ink);background:var(--surface2)}
+
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.chip{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.02em;padding:6px 13px;
+      border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);
+      cursor:pointer;transition:all .14s;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.chip:hover{border-color:var(--ink3);color:var(--ink)}
+.chip .n{font-size:10.5px;opacity:.55}
+.chip.on{color:var(--chip-ink);font-weight:600;border-color:transparent}
+.chip.on .n{opacity:.6}
+.chip[data-k="ALL"].on{background:var(--ink)}
+.chip[data-k="AZ"].on{background:var(--az)}
+.chip[data-k="DP"].on{background:var(--dp)}
+.chip[data-k="DN"].on{background:var(--dn)}
+.chip[data-k="TK"].on{background:var(--tk)}
+.chip[data-k="CS"].on{background:var(--cs)}
+.chip[data-k="AI"].on{background:var(--ai)}
+.chip[data-k="PM"].on{background:var(--pm)}
+
+.secs{display:flex;gap:6px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line);margin-bottom:12px}
+.sec{font-size:12px;padding:5px 11px;border-radius:6px;border:1px solid transparent;background:var(--surface2);
+     color:var(--ink2);cursor:pointer;transition:all .14s;white-space:nowrap}
+.sec:hover{color:var(--ink);background:var(--line)}
+.sec.on{background:var(--indigo-soft);color:var(--sec-ink);border-color:var(--indigo)}
+.meta{font-family:var(--mono);font-size:11.5px;color:var(--ink3);letter-spacing:.04em;margin-bottom:12px}
+.meta b{color:var(--indigo);font-weight:500}
+
+/* ── Table ── */
+.tblwrap{max-width:1400px;margin:0 auto;padding:0 20px 60px}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);
+     border:1px solid var(--line);border-radius:12px;overflow:hidden}
+thead th{position:sticky;top:0;z-index:5;background:var(--thead);font-family:var(--mono);font-size:10.5px;
+         font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);
+         text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+th.c1{width:16%}th.c2{width:11%}th.c3{width:13%}th.c4{width:32%}th.c5{width:28%}
+tbody td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13.5px;line-height:1.58}
+tbody tr:last-child td{border-bottom:none}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:var(--surface2)}
+.term{font-weight:600;color:var(--ink);font-size:13.5px}
+.tag{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.05em;padding:3px 8px;
+     border-radius:5px;white-space:nowrap;display:inline-block}
+.t-AZ{background:color-mix(in srgb,var(--az) 14%,transparent);color:var(--az)}
+.t-DP{background:color-mix(in srgb,var(--dp) 14%,transparent);color:var(--dp)}
+.t-DN{background:color-mix(in srgb,var(--dn) 14%,transparent);color:var(--dn)}
+.t-TK{background:color-mix(in srgb,var(--tk) 14%,transparent);color:var(--tk)}
+.t-CS{background:color-mix(in srgb,var(--cs) 14%,transparent);color:var(--cs)}
+.t-AI{background:color-mix(in srgb,var(--ai) 14%,transparent);color:var(--ai)}
+.t-PM{background:color-mix(in srgb,var(--pm) 14%,transparent);color:var(--pm)}
+.sect{color:var(--ink3);font-size:12px}
+.def{color:var(--def)}
+.tip{color:var(--ink2);font-size:12.5px;font-style:italic;border-left:2px solid var(--line);padding-left:11px}
+mark{background:var(--mark);color:var(--mark-ink);border-radius:2px;padding:0 1px}
+.empty{padding:56px 20px;text-align:center;color:var(--ink3)}
+.empty b{display:block;color:var(--ink2);font-size:16px;margin-bottom:6px;font-weight:500}
+
+/* ── Mobile cards ── */
+.cards{display:none;max-width:1400px;margin:0 auto;padding:0 20px 60px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:15px;margin-bottom:11px}
+.card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
+.card-t{font-weight:600;font-size:15px;line-height:1.35}
+.card-s{color:var(--ink3);font-size:11.5px;margin-bottom:10px}
+.card-d{font-size:13.5px;color:var(--def);margin-bottom:11px}
+.card-tip{font-size:12.5px;color:var(--ink2);font-style:italic;border-left:2px solid var(--line);padding-left:11px}
+
+@media(max-width:920px){
+  .tblwrap{display:none}
+  .cards{display:block}
+  h1{font-size:21px}
+  .hdr{padding:22px 16px 18px}
+  .ctrl{padding:16px 16px 0}
+  .cards{padding:0 16px 50px}
+}
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('ct-theme');
+if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
+</script>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-in hdr-top">
+    <div>
+      <div class="eyebrow">Interview reference</div>
+      <h1>Complete topic table</h1>
+      <p class="sub">Every topic from the cheat sheet in one searchable table — definition plus the answer to give.</p>
+    </div>
+    <button class="tgl" id="tgl" aria-label="Switch theme">
+      <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <span id="tgl-l">Light</span>
+    </button>
+  </div>
+</header>
+
+<div class="ctrl">
+  <div class="searchwrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="q" type="text" placeholder="Search any term — steering committee, RAID, LINQ, RAG, virtual scrolling…" autocomplete="off">
+    <button class="clr" id="clr" aria-label="Clear search">&times;</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="secs" id="secs"></div>
+  <div class="meta" id="meta"></div>
+</div>
+
+<div class="tblwrap">
+  <table class="tbl">
+    <thead><tr>
+      <th class="c1">Term</th><th class="c2">Module</th><th class="c3">Section</th>
+      <th class="c4">What it means</th><th class="c5">Answer to give</th>
+    </tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+</div>
+<div class="cards" id="cards"></div>
+
+<script>
+const MODULES=[
+{k:"AZ",l:"AZ-900"},{k:"DP",l:"DP-900"},{k:"DN",l:".NET / C#"},{k:"TK",l:"Telerik/Kendo"},
+{k:"CS",l:"Copilot Studio"},{k:"AI",l:"AI Terms"},{k:"PM",l:"PM / Assoc Principal"}];
+const R=[
+["AZ","Cloud models","Public cloud","Infrastructure owned and run by a third-party provider, shared across many tenants over the internet.","No CapEx, pure OpEx. Azure, AWS, GCP. Elastic capacity you never have to buy."],
+["AZ","Cloud models","Private cloud","Cloud environment dedicated to a single organisation, hosted on-prem or by a dedicated provider.","Max control and compliance, higher cost. Still common in insurance and banking."],
+["AZ","Cloud models","Hybrid cloud","On-prem infrastructure joined to public cloud via VPN or ExpressRoute, workloads split across both.","The Zurich NA pattern: mainframe and core systems on-prem, modern workloads in Azure."],
+["AZ","Cloud models","Multi-cloud","Running workloads across two or more public cloud providers at the same time.","Avoids lock-in and adds resilience, but doubles the operational and skills burden."],
+["AZ","Service types","IaaS","You rent VMs, storage and networking. You manage OS, runtime, and everything above it.","Azure VMs, VNet. Most control, most responsibility. Lift-and-shift target."],
+["AZ","Service types","PaaS","You deploy the app; Azure manages OS, runtime, patching and scaling underneath.","App Service, Azure SQL, AKS. The sweet spot for enterprise app modernisation."],
+["AZ","Service types","SaaS","Fully managed software delivered over the internet, no infrastructure work at all.","Microsoft 365, Dynamics 365. You configure, you don't operate."],
+["AZ","Service types","Serverless","Event-driven compute billed per execution that scales to zero when idle.","Azure Functions, Logic Apps. Great for triggers and short jobs; watch cold starts."],
+["AZ","Core services","Virtual machines","IaaS compute with full OS control, sized by series (B burst, D general, E memory, F compute, N GPU).","Use Availability Sets or Zones for HA. Reserved Instances cut cost 30-60%."],
+["AZ","Core services","App Service","Managed PaaS hosting for web apps and APIs with autoscale, deployment slots and built-in CI/CD.","Deployment slots give you zero-downtime blue-green releases with instant swap-back."],
+["AZ","Core services","AKS","Azure Kubernetes Service — managed Kubernetes where Microsoft runs the control plane free of charge.","You pay only for worker nodes. Use for microservices and container platforms."],
+["AZ","Core services","Functions","Serverless compute triggered by HTTP, timer, queue, blob or event.","Consumption, Premium and Dedicated plans. Premium removes cold start."],
+["AZ","Core services","VNet","Virtual Network — your isolated private network in Azure, split into subnets with NSGs.","Peering connects VNets. NSG is the firewall at subnet or NIC level."],
+["AZ","Core services","Load Balancer","Distributes traffic across backend instances. Layer 4 is Load Balancer, Layer 7 is Application Gateway.","App Gateway adds WAF and path routing. Front Door adds global routing and CDN."],
+["AZ","Core services","VPN / ExpressRoute","VPN Gateway is an encrypted tunnel over the public internet. ExpressRoute is a private dedicated circuit.","ExpressRoute for predictable latency, higher bandwidth and regulatory comfort."],
+["AZ","Storage","Blob (Hot/Cool/Archive)","Object storage tiered by access frequency: Hot, Cool (30-day min), Archive (180-day min, offline).","Cost falls Hot to Archive while retrieval time rises. Lifecycle policies auto-tier."],
+["AZ","Storage","Azure Files","Fully managed SMB and NFS file shares mountable from cloud VMs and on-prem servers.","Lift-and-shift friendly. Azure File Sync caches the share on local file servers."],
+["AZ","Storage","Queue & Table","Queue Storage is a simple message queue for decoupling. Table Storage is a cheap NoSQL key-value store.","Queue vs Service Bus: Service Bus adds FIFO, sessions, topics and dead-letter queues."],
+["AZ","Storage","Disk storage","Managed disks attached to VMs: Standard HDD, Standard SSD, Premium SSD, Ultra Disk.","Premium SSD for production databases. Ultra only when you genuinely need extreme IOPS."],
+["AZ","Identity & Security","Azure AD / Entra ID","Microsoft's cloud identity platform handling authentication, SSO, MFA and authorisation.","Renamed to Microsoft Entra ID. Anchor every Azure security answer here."],
+["AZ","Identity & Security","RBAC","Role-Based Access Control — assigns permissions to identities at a defined scope.","Least privilege. Owner, Contributor, Reader are the three built-ins to know."],
+["AZ","Identity & Security","Key Vault","Managed store for secrets, keys and certificates with access policies and full audit logging.","Never hard-code connection strings. Access via Managed Identity, not another secret."],
+["AZ","Identity & Security","Zero Trust","Security model: never trust implicitly, always verify, assume breach, enforce least privilege.","Identity is the new perimeter. Verify user, device and location on every request."],
+["AZ","Identity & Security","Defender for Cloud","Unified cloud posture management and workload protection with threat detection and compliance scoring.","Secure Score is the headline number. Regulatory compliance dashboard maps to standards."],
+["AZ","Identity & Security","MFA / Conditional Access","MFA adds a second factor. Conditional Access applies policy based on user, device, location and risk.","Example: block sign-in outside Canada unless MFA plus a compliant managed device."],
+["AZ","Governance","Management groups","Containers above subscriptions for applying policy and RBAC across many subscriptions at once.","Hierarchy: Management Group, Subscription, Resource Group, Resource. Know the order."],
+["AZ","Governance","Subscriptions","Billing and access boundary that contains resource groups and resources.","Typical split is per environment, per business unit, or per cost centre."],
+["AZ","Governance","Resource groups","Logical container for resources sharing a lifecycle, permissions and deletion scope.","Delete the RG and everything inside goes. Group by lifecycle, never by resource type."],
+["AZ","Governance","Azure Policy","Enforces organisational standards and assesses compliance across resources at scale.","Effects: Deny, Audit, Append, DeployIfNotExists. Can auto-remediate configuration drift."],
+["AZ","Governance","Resource locks","CanNotDelete or ReadOnly locks preventing accidental change or deletion of critical resources.","Put ReadOnly locks on production networking, Key Vaults and shared services."],
+["AZ","Governance","Cost Management","Monitors, allocates and optimises cloud spend with budgets, alerts and cost analysis views.","Alert at 80% and 100% of budget. Tagging is what makes showback and chargeback possible."],
+["AZ","Governance","Azure Advisor","Free personalised recommendations across cost, security, reliability, performance and operations.","First place to look for quick-win rightsizing savings before a FinOps deep dive."],
+["AZ","SLA & Compliance","SLA / uptime","Azure's contractual uptime commitment per service, typically between 99.9% and 99.99%.","99.9% is about 8.7 hrs downtime a year; 99.99% is about 52 minutes. Zones raise the SLA."],
+["AZ","SLA & Compliance","Shared responsibility","Security duties split between Microsoft and customer, shifting with the service model.","You always own data, identities and access — in IaaS, PaaS and SaaS alike."],
+["AZ","SLA & Compliance","Regions & AZs","Regions are geographic locations; Availability Zones are physically separate datacenters within a region.","AZs protect against datacenter failure; paired regions protect against regional outage."],
+["AZ","SLA & Compliance","Trust Center","Microsoft portal publishing compliance certifications, audit reports and privacy commitments.","Where you send auditors for SOC 2, ISO 27001, HIPAA and residency attestations."],
+["DP","Data concepts","Structured data","Data with a fixed predefined schema stored in rows and columns.","Relational tables, queried with SQL. Easiest to govern and validate."],
+["DP","Data concepts","Unstructured data","Data with no predefined model — images, video, audio, PDFs, free text.","Lives in Blob or Data Lake. Usually needs AI or OCR to extract value."],
+["DP","Data concepts","Semi-structured","Data with tags or markers but no rigid schema — JSON, XML, Parquet, Avro.","Most real-world data lands here. Cosmos DB and Data Lake handle it natively."],
+["DP","Data concepts","OLTP vs OLAP","OLTP is many small transactional reads and writes, row-oriented. OLAP is few large analytical queries, column-oriented.","OLTP: Azure SQL, Cosmos. OLAP: Synapse, Databricks. Never run analytics on your OLTP database."],
+["DP","Data concepts","Batch vs streaming","Batch processes scheduled chunks of data; streaming processes events continuously as they arrive.","Batch is ADF; streaming is Event Hubs plus Stream Analytics. Ask how fresh the data must be."],
+["DP","Relational","Azure SQL Database","Fully managed PaaS relational database with automated backups, HA and scaling built in.","DTU vs vCore pricing. Elastic pools optimise cost across many small databases."],
+["DP","Relational","SQL Managed Instance","Near-full SQL Server compatibility delivered as a managed service inside your own VNet.","The lift-and-shift target when you need SQL Agent, CLR or cross-database queries."],
+["DP","Relational","PostgreSQL / MySQL","Azure Database for PostgreSQL and MySQL — managed open-source engines with Flexible Server tiers.","Flexible Server gives zone-redundant HA and control over the maintenance window."],
+["DP","Relational","Normalization / keys","Normalization removes redundancy (1NF to 3NF). Primary key identifies a row; foreign key links tables.","Denormalize deliberately for analytics — joins are expensive at scale. Star schema in warehouses."],
+["DP","Non-relational","Cosmos DB","Globally distributed multi-model NoSQL database with single-digit millisecond latency and 99.999% SLA.","Partition key choice makes or breaks performance. RU/s is the throughput currency."],
+["DP","Non-relational","Table storage","Cheap schemaless key-attribute NoSQL store for large volumes of non-relational structured data.","PartitionKey plus RowKey is the composite primary key. Much cheaper than Cosmos Table API."],
+["DP","Non-relational","Blob storage","Massively scalable object store for unstructured data and the foundation under Data Lake Gen2.","Hot, Cool and Archive tiers. Immutable blob policies support WORM compliance needs."],
+["DP","Non-relational","Redis Cache","In-memory key-value store for caching, session state and pub/sub with sub-millisecond latency.","Cache-aside pattern: check Redis, fall back to the database, write the result back."],
+["DP","Analytics","Data Lake Gen2","Blob storage plus a hierarchical namespace, optimised for large-scale analytics workloads.","Hierarchical namespace enables directory ACLs and atomic folder renames. Lakehouse foundation."],
+["DP","Analytics","Synapse Analytics","Unified platform combining SQL data warehousing, Spark and data integration in one workspace.","Dedicated SQL pool for provisioned warehousing; Serverless SQL pool to query files in place."],
+["DP","Analytics","Databricks","Spark-based unified analytics and ML platform on Delta Lake, with notebooks and MLflow.","Better for data science and heavy Spark ETL. Synapse suits T-SQL-centric BI teams."],
+["DP","Analytics","Power BI","Microsoft's BI and visualisation platform with semantic models, DAX and 100+ connectors.","Import vs DirectQuery vs Composite. The semantic model is the reusable business layer."],
+["DP","Analytics","Medallion architecture","Lakehouse layering: Bronze raw, Silver cleansed and conformed, Gold business-ready aggregates.","The standard answer to 'how do you structure a data lake?' Always name all three layers."],
+["DP","Pipelines","Azure Data Factory","Cloud orchestration service for ETL and ELT data movement and transformation at scale.","Objects to name: Linked Service, Dataset, Pipeline, Activity, Trigger, Integration Runtime."],
+["DP","Pipelines","Stream Analytics","Serverless real-time stream processing engine using a SQL-like query language with windowing.","Reads Event Hubs or IoT Hub, writes to Power BI, SQL or Data Lake. Windowing functions are core."],
+["DP","Pipelines","Event Hubs","Big-data event ingestion service handling millions of events per second.","Effectively managed Kafka. Partitioned consumer groups, retention of 1 to 7 days."],
+["DP","Pipelines","ETL vs ELT","ETL transforms before loading. ELT loads raw first then transforms inside the target engine.","Cloud favours ELT — storage is cheap and the warehouse already has the compute."],
+["DP","Governance","Microsoft Purview","Unified governance for discovery, classification, lineage and access policy across hybrid estates.","Replaced Azure Data Catalog. Answers 'where did this number come from and who touched it?'"],
+["DP","Governance","Data lineage","End-to-end traceability of how data flows and transforms from source system to report.","Essential in regulated industries and for root-causing a wrong figure in an executive dashboard."],
+["DP","Governance","Dynamic data masking","Obfuscates sensitive column values for non-privileged users at query time.","SSN renders as XXX-XX-1234. Data at rest is unchanged — it's a presentation control, not encryption."],
+["DP","Governance","Row-level security","Restricts which rows a user can see using a security predicate function in the database engine.","Example: a regional manager sees only their region's policies. Enforced server-side, not in the app."],
+["DP","Quick comparisons","Cosmos DB vs SQL DB","Cosmos is global NoSQL with flexible schema and horizontal scale. Azure SQL is relational with ACID and complex joins.","Cosmos for global low latency and evolving schema. SQL for relational integrity and reporting."],
+["DP","Quick comparisons","Synapse vs Databricks","Synapse is T-SQL-first integrated warehousing plus Spark. Databricks is Spark and ML-first lakehouse.","Synapse suits BI-centric teams; Databricks suits data science and heavy transformation work."],
+["DP","Quick comparisons","Data Lake vs Blob","Data Lake Gen2 is Blob plus a hierarchical namespace and POSIX-style ACLs.","Gen2 for analytics workloads; plain Blob for simple object storage, backups and media."],
+["DP","Quick comparisons","Event Hubs vs Service Bus","Event Hubs is high-throughput event streaming. Service Bus is enterprise messaging with ordering, sessions and DLQ.","Telemetry and clickstream go to Event Hubs. Order and payment processing go to Service Bus."],
+["DN",".NET evolution",".NET Framework","Windows-only legacy runtime, final version 4.8. Supported but receiving no new features.","The migration source in most modernisation programmes. Cannot run on Linux or in Linux containers."],
+["DN",".NET evolution",".NET Core","Cross-platform open-source rewrite, versions 1.0 through 3.1, now superseded.","Introduced side-by-side versioning, self-contained deployment and the modern generic host."],
+["DN",".NET evolution",".NET 5/6/7/8/9","The unified platform after Core and Framework merged — one BCL, one SDK, all platforms.","Even-numbered releases are LTS. .NET 8 is the current enterprise standard."],
+["DN",".NET evolution",".NET Standard","A formal API contract letting one library target multiple runtimes. Superseded by .NET 5+.","Only relevant now for libraries that must still support .NET Framework consumers."],
+["DN",".NET evolution","LTS vs STS","LTS is supported 3 years (.NET 8). STS is supported 18 months (.NET 9).","Production enterprise workloads go LTS. STS is for internal tooling or early feature access."],
+["DN","C# features","C# version history","Milestones: LINQ (3.0), async/await (5.0), tuples and pattern matching (7.0), nullable refs (8.0), records (9.0), primary constructors (12.0).","Know which version brought async/await and records — a very common quick-fire probe."],
+["DN","C# features","async / await","Keywords for writing non-blocking asynchronous code that reads like synchronous code.","async returns Task or Task<T>. Never call .Result or .Wait() — that's the classic deadlock."],
+["DN","C# features","LINQ","Language-Integrated Query — strongly-typed querying over collections, EF Core and XML.","Deferred execution: the query runs on enumeration, not definition. ToList() forces it."],
+["DN","C# features","Records & Patterns","Records are immutable reference types with value-based equality. Pattern matching gives switch expressions and property patterns.","Records are ideal for DTOs and API contracts. Patterns eliminate long if-else chains."],
+["DN","C# features","Nullable reference types","C# 8 compile-time null-safety where reference types are non-nullable unless declared with a question mark.","Enable with Nullable enable in the csproj. Removes most NullReferenceException classes of bug."],
+["DN","C# features","Generics","Type-parameterised classes and methods giving compile-time type safety without boxing.","Backbone of collections and repository patterns. Constrain with where T : class, new()."],
+["DN","C# features","Delegates & Events","Delegates are type-safe function pointers. Events are the publisher-subscriber pattern built on delegates.","Func, Action and Predicate are the built-in delegates. Events underpin UI and messaging."],
+["DN","ASP.NET & Web","ASP.NET MVC / Razor","Server-rendered pattern separating Model, View and Controller. Razor is the view templating syntax.","Razor Pages is the simpler page-focused alternative for straightforward CRUD screens."],
+["DN","ASP.NET & Web","Web API / REST","Controller-based HTTP API framework returning JSON, with routing, model binding and validation.","Know the status codes cold: 200, 201, 204, 400, 401, 403, 404, 409, 500."],
+["DN","ASP.NET & Web","Minimal APIs","Lightweight endpoint syntax from .NET 6 defining routes directly in Program.cs without controllers.","Less ceremony and faster startup. Controllers still win for large APIs needing filters and conventions."],
+["DN","ASP.NET & Web","Middleware pipeline","Ordered chain of components processing each HTTP request and optionally calling the next one.","Order matters: UseRouting, UseAuthentication, UseAuthorization, MapEndpoints. Get it wrong and auth silently fails."],
+["DN","ASP.NET & Web","SignalR","Real-time bidirectional communication library using WebSockets with automatic transport fallback.","Hubs are the abstraction. Azure SignalR Service is how you scale beyond a single server."],
+["DN","ASP.NET & Web","Blazor","Framework for building interactive web UI in C# rather than JavaScript.","Blazor Server uses SignalR round-trips; WebAssembly runs in the browser; .NET 8 unified both."],
+["DN","Dependency injection","DI container & lifetimes","Built-in IoC container with three lifetimes: Transient, Scoped (per request) and Singleton.","Captive dependency is the classic trap: a Singleton holding a Scoped service. Expect this question."],
+["DN","Dependency injection","Options pattern","Binds configuration sections to strongly-typed classes injected via IOptions.","IOptions is static, IOptionsSnapshot is per-scope, IOptionsMonitor supports live reload."],
+["DN","Dependency injection","Hosted services & Workers","BackgroundService and IHostedService for long-running background work inside an app or Worker Service.","Use for queue consumers, schedulers and cache warmers. Always honour the CancellationToken."],
+["DN","Data access","Entity Framework Core","Microsoft's ORM mapping C# classes to tables with LINQ querying, change tracking and migrations.","AsNoTracking() for read-only queries. Watch N+1 — fix with Include() or a projection."],
+["DN","Data access","EF Migrations","Version-controlled incremental schema changes generated from model changes.","dotnet ef migrations add, then database update. In enterprise, generate SQL scripts for DBA review."],
+["DN","Data access","Dapper","Lightweight micro-ORM mapping raw SQL results to objects with minimal overhead.","Best where you need SQL control and maximum read throughput."],
+["DN","Data access","EF Core vs Dapper","EF Core gives full ORM productivity, tracking and migrations. Dapper gives raw SQL speed and control.","Common enterprise pattern: EF Core for writes and CRUD, Dapper for heavy reporting queries."],
+["DN","Performance","Span<T> & Memory<T>","Stack-allocated zero-copy views over contiguous memory, avoiding heap allocation.","Used on hot paths in parsers and serialisers. Span can't live on the heap or cross an await."],
+["DN","Performance","Garbage collector","Automatic memory manager using generations Gen0, Gen1, Gen2 plus the Large Object Heap.","Workstation vs Server GC. Gen2 collections are expensive — minimise long-lived allocations."],
+["DN","Performance","Value vs reference types","Structs copy on assignment and typically live on the stack. Classes share an instance on the heap.","Structs for small immutable data. Large structs cause copy overhead — measure before optimising."],
+["DN","Performance","Channels & Pipelines","System.Threading.Channels for async producer-consumer queues. System.IO.Pipelines for high-performance I/O buffering.","Channels replace BlockingCollection in async code. Pipelines power Kestrel internally."],
+["DN","Testing","xUnit / NUnit","Unit test frameworks. xUnit is the modern .NET default; NUnit is the established alternative.","Arrange, Act, Assert. xUnit uses Fact for single cases and Theory with InlineData for parameterised."],
+["DN","Testing","Moq & mocking","Library for creating fake implementations of interfaces so a unit can be tested in isolation.","Mock the repository, test the service logic. Verify() asserts the interaction actually happened."],
+["DN","Testing","Integration testing","Tests exercising multiple components together, often via WebApplicationFactory against a test database.","Testcontainers gives real database integration tests. Slower, but catches wiring and SQL bugs."],
+["DN","Quick comparisons",".NET Framework vs Core","Framework is Windows-only with in-place versioning. Core and .NET 5+ are cross-platform, faster, side-by-side.","'We moved to .NET 8 for Linux container hosting, side-by-side versioning and 2-3x throughput.'"],
+["DN","Quick comparisons","MVC vs Minimal API","MVC brings controllers, filters and conventions. Minimal APIs bring less ceremony and faster startup.","Minimal for microservices; MVC for large APIs where filters and model binding earn their keep."],
+["DN","Quick comparisons","Thread vs Task","Thread is an OS-level execution unit. Task is a higher-level abstraction over the thread pool.","Tasks are cheaper and composable. You almost never create a raw Thread in modern .NET."],
+["DN","Quick comparisons","DI vs Service Locator","DI injects dependencies explicitly through the constructor. Service Locator resolves them from a global container inside the class.","Service Locator is an anti-pattern: it hides dependencies and destroys testability."],
+["TK","Product families","What is Telerik/Kendo","Progress's commercial UI component suites covering .NET and JavaScript frameworks.","One licence family, many targets. Sold per developer seat, perpetual or subscription."],
+["TK","Product families","Telerik UI for Blazor","Native Blazor component library with Grid, Charts, Scheduler, Forms and 100+ components.","Works in Blazor Server and WebAssembly. Pure C#, no JS interop needed for most components."],
+["TK","Product families","UI for ASP.NET MVC","Server-side HTML helper wrappers around Kendo UI jQuery widgets for classic MVC applications.","Razor helpers like Html.Kendo().Grid(). Very common in legacy enterprise portals."],
+["TK","Product families","UI for ASP.NET Core","Tag helper and HTML helper wrappers for .NET Core MVC and Razor Pages.","Tag helper syntax is cleaner and more readable than the older MVC HTML helper chain."],
+["TK","Product families","UI for WinForms / WPF","Desktop component suites with theming, docking, scheduling and reporting for Windows desktop apps.","Still widely deployed in insurance and manufacturing back-office systems."],
+["TK","Product families","Kendo UI for React / Angular","Native JavaScript component libraries built for React, Angular, Vue and jQuery.","'Kendo' means JS frameworks, 'Telerik' means .NET. Same component DNA underneath."],
+["TK","Grid & data","Grid — sorting, filtering, paging","The flagship data component supporting client and server-side sorting, multi-column filtering and paging.","Always use server-side operations for large datasets. Never ship a grid that loads everything."],
+["TK","Grid & data","Grid editing modes","InCell (Excel-like), Inline (expand the row), Popup (dialog form), plus batch save.","InCell for power users doing bulk edits. Popup for complex validation-heavy forms."],
+["TK","Grid & data","Virtual scrolling & loading","Renders only visible rows in the DOM and fetches more data as the user scrolls.","Requires a fixed row height. Enables millions of rows with no paging UI at all."],
+["TK","Grid & data","TreeList & hierarchical data","Grid variant rendering parent-child hierarchies with expand and collapse.","Bind via self-referencing ParentId or nested collections. Good for org charts and bill of materials."],
+["TK","Grid & data","ListView & DataSource","ListView gives fully templated non-tabular layouts. DataSource abstracts remote CRUD, paging and filtering.","ListView for card layouts. DataSource is shared plumbing across many components."],
+["TK","Charts & data viz","Chart types overview","Line, Bar, Column, Area, Pie, Donut, Scatter, Bubble, Heatmap, Radar, Funnel and Stock charts.","Chart type matters: time series wants line or area, part-to-whole wants pie or stacked bar."],
+["TK","Charts & data viz","Chart configuration & binding","Series, category axis, value axis, legend, tooltip and binding to local or remote data.","Series type is set per series, so you can mix column and line in a single chart."],
+["TK","Charts & data viz","Sparklines & Gauges","Sparklines are inline mini-charts inside grid cells. Gauges display a single KPI against a range.","A sparkline column inside a grid is a strong dashboard pattern — trend without leaving the table."],
+["TK","Charts & data viz","Scheduler & Calendar","Scheduler renders appointments across day, week, month and timeline views with recurrence and drag-drop.","Recurrence follows the iCal RRULE standard. Timezone handling is the usual production gotcha."],
+["TK","Forms & editors","Form component & validation","Wraps editors with automatic label rendering plus DataAnnotations or FluentValidation support.","Pair with EditContext in Blazor for reactive per-keystroke validation feedback."],
+["TK","Forms & editors","DropDown, ComboBox, MultiSelect","DropDown is a closed single select. ComboBox allows free text. MultiSelect returns many values as chips.","All support server-side filtering via OnRead — essential for large lookup lists."],
+["TK","Forms & editors","DatePicker, DateRangePicker","Date and date-range inputs with min/max, disabled dates, custom formats and localisation.","DateRangePicker for reporting filters. Watch UTC to local conversion on submit."],
+["TK","Forms & editors","Rich text Editor","WYSIWYG HTML editor with toolbar, paste cleanup, image upload and HTML or markdown output.","Always sanitise editor output server-side. Client-side sanitisation is not a security control."],
+["TK","Forms & editors","Upload & FileManager","Upload handles chunked async file uploads with validation. FileManager provides a full file-browser UI.","Chunked upload for large files. Validate extension and content type on the server, always."],
+["TK","Layout & navigation","TileLayout, Splitter, DockManager","TileLayout gives resizable draggable dashboard tiles. Splitter divides panes. DockManager gives IDE-style docking.","TileLayout plus persisted per-user state is the standard configurable dashboard pattern."],
+["TK","Layout & navigation","Menu, ContextMenu, Drawer","Menu is horizontal or vertical navigation. ContextMenu handles right-click actions. Drawer is collapsible side nav.","Drawer with mini mode is the standard responsive application shell."],
+["TK","Layout & navigation","Window, Dialog, Notification","Window is a draggable modal container. Dialog gives predefined confirm and alert. Notification is a transient toast.","Dialog for confirmations, Notification for non-blocking success and error feedback."],
+["TK","Layout & navigation","TabStrip, Stepper, Wizard","TabStrip for parallel sections. Stepper and Wizard for sequential multi-step flows with per-step validation.","Wizard validates each step before advancing — ideal for onboarding and claims intake."],
+["TK","Layout & navigation","TreeView","Hierarchical node display with checkboxes, drag-drop, lazy loading and custom templates.","Load children on demand for large trees rather than binding the entire hierarchy up front."],
+["TK","Theming & accessibility","Themes & ThemeBuilder","SASS-based themes (Default, Bootstrap, Material, Fluent) customisable through the online ThemeBuilder.","Generate a custom theme once and reference it globally. v6+ supports CSS variables for runtime theming."],
+["TK","Theming & accessibility","Accessibility & WCAG","All components meet WCAG 2.1 AA and Section 508 with keyboard navigation, ARIA roles and screen reader support.","Raise WCAG compliance in any UI-heavy interview — most candidates never mention it."],
+["TK","Theming & accessibility","Globalization & Localization","Locale-aware dates, numbers and currencies plus RTL support and translated component messages.","Built on CLDR data. Set the culture globally and components follow automatically."],
+["TK","Architecture & patterns","DataSource & OData binding","Client-side abstraction managing read, create, update and delete transports, including OData endpoints.","Point transport.read at your endpoint and the grid sends paging and sorting parameters automatically."],
+["TK","Architecture & patterns","Real-time with SignalR","Bind Grid or Chart to a SignalR hub so server-side changes push live to every connected client.","Great for operations dashboards. Throttle server-side or you flood the UI with redraws."],
+["TK","Architecture & patterns","PDF & Excel export","Client-side export via the Kendo Drawing API and JSZip, or server-side via Telerik Document Processing.","Client export hits browser memory limits on very large grids — go server-side for those."],
+["TK","Architecture & patterns","Licensing & trial","Commercial per-developer licence with a 30-day trial. DevCraft bundles multiple suites together.","Licensed per developer, not per deployment or server. Know this for procurement conversations."],
+["TK","Quick comparisons","Telerik vs Kendo UI","Telerik targets .NET (Blazor, MVC, Core, WinForms, WPF). Kendo targets JS frameworks (React, Angular, Vue, jQuery).","Same components and themes, packaged for different technology stacks."],
+["TK","Quick comparisons","Telerik Blazor vs MudBlazor","Telerik is commercial with enterprise components and paid support. MudBlazor is free MIT open source.","Telerik wins on Grid depth, Scheduler, exports and support SLA. MudBlazor wins purely on cost."],
+["TK","Quick comparisons","Grid vs ListView","Grid is tabular with built-in sorting, filtering and paging. ListView is a fully templated free-form layout.","Grid for data tables, ListView for card or tile presentations of the same underlying data."],
+["CS","Platform fundamentals","What is Copilot Studio","Microsoft's low-code platform for building, testing, publishing and governing AI agents.","Formerly Power Virtual Agents. Sits on Power Platform, so it inherits environments, DLP and ALM."],
+["CS","Platform fundamentals","M365 Ecosystem","Copilot Studio integrates with Graph, SharePoint, Teams, Dataverse and the Power Platform connector library.","Graph grounding is the real differentiator — agents reason over the org's actual work context."],
+["CS","Platform fundamentals","Copilot Studio vs M365 Copilot","M365 Copilot is the ready-made assistant inside Office apps. Copilot Studio is where you build custom agents and extensions.","Studio is where you build, M365 Copilot is where people consume. Never conflate the two."],
+["CS","Platform fundamentals","Agent 365","Microsoft's framework for managing agents as first-class digital identities with lifecycle, access and audit.","Agents get identities, permissions and governance like employees. The 2026 governance headline."],
+["CS","Core building blocks","Agents","The AI assistant you build — understands language, follows topics, searches knowledge and calls actions.","Internal (employee) and external (customer) agents differ in licensing and security posture."],
+["CS","Core building blocks","Topics","Self-contained conversation flows triggered by phrases, authored on a node canvas.","Design topics MECE. Overlapping trigger phrases are the number one cause of misrouting."],
+["CS","Core building blocks","Knowledge Sources","Grounding data the agent searches: SharePoint, public URLs, uploaded files, Dataverse, Graph connectors.","Grounding cuts hallucination. Always enable citations for enterprise trust and auditability."],
+["CS","Core building blocks","Actions & Workflows","Capabilities the agent invokes: Power Automate flows, HTTP calls, connectors, Azure Functions, MCP tools.","Actions are what the agent can DO, not just say. This is where the real ROI lives."],
+["CS","Core building blocks","Publishing Channels","Surfaces the agent is deployed to: Teams, M365 Copilot, web chat, custom apps, voice, Slack, SMS.","Publish once, deploy to many. Authentication behaviour differs per channel — test each one."],
+["CS","Billing & licensing","Billing Model","Consumption-based on messages and credits, or covered by M365 Copilot licences for some scenarios.","Different action types consume different credit amounts. Model this before scaling to production."],
+["CS","Billing & licensing","Credits & Packs","Prepaid Copilot Credit packs consumed by agent activity, bought in blocks per tenant per month.","Packs give predictable budgeting. Pay-as-you-go suits pilots where volume is still unknown."],
+["CS","Billing & licensing","Licensing Tiers","A mix of per-user M365 Copilot licences, Copilot Studio capacity and pay-as-you-go metering.","Know the split: user licences cover consumption, Studio capacity covers what you build."],
+["CS","Governance & compliance","Enterprise Governance","Environment strategy, admin centre controls, agent inventory, sharing limits and CoE tooling.","The CoE Starter Kit gives tenant-wide inventory and compliance dashboards. Name it."],
+["CS","Governance & compliance","DLP Policies","Power Platform policies classifying connectors as Business, Non-Business or Blocked to stop data crossing boundaries.","Stops SharePoint data flowing into an external email connector. Set at tenant or environment level."],
+["CS","Governance & compliance","Responsible AI","Built-in content filters, harm mitigation, transparency notes and citation requirements on generative features.","Filters are on by default and configurable. Always cite RAI when asked about governance."],
+["CS","Governance & compliance","Audit & Compliance","Purview audit logs of agent activity, message archiving, eDiscovery and data residency controls.","Agent conversations are auditable records — decisive in insurance and healthcare deployments."],
+["CS","Product Owner role","Backlog Management","Owning and prioritising the agent backlog: topics, knowledge sources, actions and defect fixes.","Prioritise by volume times containment lift. Highest-volume intents first, not the most interesting ones."],
+["CS","Product Owner role","Roadmap Ownership","Sequencing agent capability releases against business value, platform releases and adoption readiness.","Tie every roadmap item to a measurable outcome: deflection rate, handle time or CSAT."],
+["CS","Product Owner role","Adoption Metrics","Sessions, engaged sessions, resolution and containment rate, escalation rate, CSAT and abandonment.","Containment rate is the headline. Mine unrecognised utterances to find your backlog gaps."],
+["CS","Product Owner role","Stakeholder Engagement","Aligning business SMEs, IT, security and end users across design, pilot and rollout.","SMEs own knowledge quality. Without their commitment the agent's answers stay wrong."],
+["CS","Latest updates 2026","May/Jun 2026 Overview","Wave centred on computer-using agents, unified workflow canvas, Work IQ, real-time voice, multi-agent and frontier tuning.","Naming these shows you track the platform actively — a strong signal in a Product Owner interview."],
+["CS","Latest updates 2026","Computer-Using Agents","Agents that operate browser and desktop interfaces directly — clicking, typing and navigating like a person.","Unlocks automation for systems with no API. Effectively RPA absorbed into the agent runtime."],
+["CS","Latest updates 2026","Unified Workflows Canvas","A single authoring surface merging conversational topic design with deterministic workflow automation.","Removes the old split between Copilot Studio topics and separately authored Power Automate flows."],
+["CS","Latest updates 2026","Work IQ","Microsoft's organisational context layer over Graph signals — people, content, meetings and work patterns.","Grounds agents in who does what and what matters, not just the text inside documents."],
+["CS","Latest updates 2026","Real-Time Voice","Low-latency speech input and output enabling natural spoken conversations with agents.","Latency decides usability. Strong fit for contact centre and field service scenarios."],
+["CS","Latest updates 2026","Multi-Agent / A2A","Agents delegating to and coordinating with other specialist agents via agent-to-agent protocols.","One orchestrator plus domain specialists. The governance question is who owns the outcome."],
+["CS","Latest updates 2026","Frontier Tuning","Tuning frontier models on organisation-specific data and feedback to lift accuracy on domain tasks.","Moves Studio beyond prompt engineering into genuine model specialisation."],
+["CS","How it works","Generative Orchestration","Mode where an LLM decides at runtime which topics, knowledge and actions to invoke for a request.","Replaces rigid trigger-phrase matching and handles multi-intent questions far better."],
+["CS","How it works","Adaptive Cards","JSON-defined channel-agnostic UI cards with inputs, buttons and images rendered inside the conversation.","Render a form inline in Teams instead of asking five sequential questions. Much better UX."],
+["CS","How it works","Power Automate Integration","Agents call cloud flows to reach 1,000+ connectors including ServiceNow, SAP, Salesforce, Dataverse and SQL.","This is how the agent moves from answering questions to actually completing transactions."],
+["CS","How it works","AI Models & GPT-5","Studio runs on Azure OpenAI frontier models with model selection and prompt tooling exposed to makers.","Model choice trades accuracy against latency and cost. Test before defaulting to the largest."],
+["CS","How it works","MCP & Open Connectors","Model Context Protocol support lets agents consume standardised external tool servers alongside native connectors.","MCP is the open standard for tool integration and cuts bespoke connector work substantially."],
+["CS","Delivery & security","Testing & Quality","Test pane, generative answer evaluation, conversation transcripts and regression testing of topics.","Build a regression suite of representative utterances and re-run it after every knowledge change."],
+["CS","Delivery & security","Environments & ALM","Dev, Test and Prod environments with managed solutions promoted via Power Platform pipelines or Azure DevOps.","Never author in production. Environment variables hold per-environment endpoints and keys."],
+["CS","Delivery & security","Security & Authentication","No auth, Microsoft Entra ID SSO, or generic OAuth2, plus per-user data access and connection scoping.","Entra SSO with on-behalf-of calls means the agent respects the signed-in user's own permissions."],
+["CS","Interview ready","Top Q&A Answers","Prepared responses on architecture, governance, ROI, adoption and honest platform limitations.","Have one crisp answer each for: how it works, how you govern it, how you prove value."],
+["CS","Interview ready","McKesson Use Cases","Healthcare distribution scenarios: prior authorisation, provider lookup, order status, member self-service.","Map each to your ZAPI Portal delivery at Zurich — same pattern, different regulated domain."],
+["CS","Quick comparisons","Studio vs M365 Copilot","Studio is the build platform for custom agents. M365 Copilot is the packaged assistant inside Office apps.","They connect through Copilot extensions: build in Studio, surface inside M365 Copilot."],
+["CS","Quick comparisons","Internal vs External Agents","Internal agents serve employees behind Entra ID. External agents serve customers on public channels.","External agents cost more per session and need far stricter content and data controls."],
+["CS","Quick comparisons","Pay-as-you-go vs Pack","Pay-as-you-go bills actual consumption. Packs prepay a fixed monthly credit allowance.","Pay-as-you-go for pilots with unknown volume; packs once usage is predictable and budgeted."],
+["AI","Foundational AI","Inference","Running a trained model on new input to produce output. Weights are frozen and no learning happens.","Inference is serving, training is learning. Production cost is dominated by inference volume."],
+["AI","Foundational AI","Training vs Fine-tuning","Training builds a model from scratch on massive data. Fine-tuning adapts a pre-trained model on smaller task-specific data.","Almost nobody trains from scratch. The real enterprise choice is prompt vs RAG vs fine-tune."],
+["AI","Foundational AI","LLM","Large Language Model — a Transformer network trained on huge text corpora to understand and generate language.","GPT, Claude, Gemini, Llama. Fundamentally a next-token predictor operating at enormous scale."],
+["AI","Foundational AI","Tokens","The unit a model reads and generates, roughly three quarters of a word in English.","Cost and context limits are measured in tokens, not words. Non-English text uses more per word."],
+["AI","Foundational AI","Parameters","The learned numeric weights inside a model, used as a rough size proxy (7B, 70B, 405B).","More parameters means more capacity but higher latency and cost. Bigger isn't automatically better."],
+["AI","Foundational AI","Context Window","The maximum tokens a model can attend to at once — its working memory for a single request.","Large windows don't remove the need for RAG: cost, latency and lost-in-the-middle effects remain."],
+["AI","Data & Retrieval","Vectors & Embeddings","Embeddings convert content into dense numeric vectors where semantic similarity maps to spatial closeness.","Query and documents must use the same embedding model or the similarity scores are meaningless."],
+["AI","Data & Retrieval","RAG","Retrieval-Augmented Generation — retrieve relevant chunks, inject them into the prompt, generate a grounded answer.","Pipeline: chunk, embed, store, retrieve, rerank, augment, generate. Be able to name every step."],
+["AI","Data & Retrieval","Vector Database","A store optimised for approximate nearest-neighbour search over embeddings.","Azure AI Search, Pinecone, Weaviate, pgvector, Qdrant. HNSW is the usual index algorithm."],
+["AI","Data & Retrieval","Semantic Search","Search that matches meaning rather than keywords by comparing embedding similarity.","Hybrid search combining keyword and vector usually beats either alone. Say hybrid to sound current."],
+["AI","Data & Retrieval","Grounding","Anchoring model output in retrieved or supplied source data to reduce fabrication.","Grounded answers cite their sources. This is the single biggest enterprise trust lever."],
+["AI","Data & Retrieval","Chunking","Splitting documents into retrievable segments before embedding them.","Chunk size and overlap materially change retrieval quality. Semantic chunking beats fixed-size."],
+["AI","Generation & Output","Prompt Engineering","Designing model inputs to produce accurate, well-formatted and reliable outputs.","Clear instruction, role, examples, output format, constraints. Specificity beats length every time."],
+["AI","Generation & Output","Temperature","Randomness control on generation. Low is deterministic and focused, high is creative and varied.","0 to 0.3 for extraction and code, 0.7+ for ideation. Most enterprise use cases sit low."],
+["AI","Generation & Output","Hallucination","Confident generation of content that is factually wrong or entirely fabricated.","Mitigate with grounding, low temperature, structured output, citations and human review."],
+["AI","Generation & Output","System Prompt","Instructions set before the conversation defining the model's role, rules, tone and boundaries.","Where guardrails, persona and refusal behaviour live. Users can't see it but can attack it."],
+["AI","Generation & Output","Few-shot Learning","Supplying a small number of examples in the prompt to shape output format or reasoning style.","Two to five good examples usually beat a long abstract instruction."],
+["AI","Generation & Output","Chain of Thought","Prompting the model to reason step by step before answering, improving multi-step accuracy.","Modern reasoning models do this internally. Still useful for transparency and auditability."],
+["AI","Architecture","Transformer","2017 architecture using self-attention to process all tokens in parallel. Foundation of every modern LLM.","'Attention Is All You Need'. Variants: encoder-only BERT, decoder-only GPT, encoder-decoder T5."],
+["AI","Architecture","Attention Mechanism","Lets each token weigh the relevance of every other token when building its representation.","Multi-head attention captures several relationship types at once. Cost scales with sequence length squared."],
+["AI","Architecture","Neural Network","Layered network of weighted connections that learns patterns from data via backpropagation.","Input layer, hidden layers, output layer. Depth is what enables hierarchical feature learning."],
+["AI","Architecture","GPU / TPU","Specialised parallel processors for the matrix mathematics behind training and inference.","NVIDIA H100 and A100 dominate; TPUs are Google's alternative. GPU capacity is the real bottleneck."],
+["AI","Architecture","Multimodal AI","Models that handle multiple input or output types — text, image, audio and video.","GPT-4o and Gemini are natively multimodal. Enables document understanding without separate OCR."],
+["AI","Agents & Orchestration","AI Agent","A system that perceives, reasons, plans and acts autonomously through tools to achieve a goal.","Agent equals model plus memory plus tools plus a planning loop. Not just a chatbot with a nicer prompt."],
+["AI","Agents & Orchestration","Orchestration","Coordinating models, tools, retrieval and control flow into one coherent working system.","LangGraph, Semantic Kernel, CrewAI and Copilot Studio generative orchestration are all orchestrators."],
+["AI","Agents & Orchestration","Tool Calling","The model emits a structured request to invoke an external function; the runtime executes it and returns the result.","Also called function calling. It's the bridge between language ability and real-world action."],
+["AI","Agents & Orchestration","Agentic Loop","The cycle of observe, reason, act, observe the result, and repeat until the goal is met.","Also known as ReAct. Always cap iterations — a runaway loop burns budget fast."],
+["AI","Agents & Orchestration","Agent Memory","State retained across turns or sessions: short-term conversation memory and long-term stored knowledge.","Short-term lives in context; long-term lives in a vector store or database and is retrieved."],
+["AI","Agents & Orchestration","Guardrails","Rules, classifiers and filters constraining what goes into and comes out of a model.","Input and output guardrails are both required. One-sided protection isn't protection."],
+["AI","Models & Types","Foundation Model","A large model trained on broad data, usable as the base for many downstream tasks.","You build on foundation models, you don't build them. Buy first, then adapt."],
+["AI","Models & Types","SLM","Small Language Model — a compact model, roughly 1B to 8B parameters, optimised for speed, cost and on-device use.","Phi, Gemma, Mistral Small. Often good enough for classification, routing and extraction."],
+["AI","Models & Types","Generative vs Discriminative","Generative models produce new content. Discriminative models classify inputs or predict labels.","GPT is generative; a fraud classifier is discriminative. Pick by task, not by hype."],
+["AI","Models & Types","SFT / RLHF","Supervised Fine-Tuning trains on labelled examples. RLHF further trains using human preference rankings.","RLHF is why assistants are helpful and refuse harmful requests. DPO is the newer, simpler alternative."],
+["AI","Models & Types","LoRA / PEFT","Parameter-Efficient Fine-Tuning that trains small adapter layers instead of all model weights.","10 to 100 times cheaper than full fine-tuning, and adapters can be swapped per use case."],
+["AI","Evaluation & Safety","Evaluation Metrics","Measures of quality: accuracy, F1, BLEU and ROUGE, groundedness, relevance, faithfulness, latency and cost.","LLM-as-judge is common for open-ended output. Always pair automated evals with human review."],
+["AI","Evaluation & Safety","Bias & Fairness","Models absorb and can amplify bias present in training data, producing unfair outcomes.","Demographic parity and equalised odds are the standard metrics. Critical in insurance and lending."],
+["AI","Evaluation & Safety","AI Safety","Ensuring systems behave as intended and avoid harm across misuse, misalignment and robustness failures.","Distinguish safety (preventing harm) from security (preventing attack). Both need governance."],
+["AI","Evaluation & Safety","Explainability / XAI","The ability to explain why a model produced a specific output or decision.","SHAP, LIME and attention visualisation. The EU AI Act requires it for high-risk systems."],
+["AI","Evaluation & Safety","Prompt Injection","An attack where malicious text in user input or retrieved content hijacks the model's instructions.","Indirect injection via poisoned documents is the bigger enterprise risk. Treat retrieved content as untrusted."],
+["PM","PM frameworks","Waterfall","Sequential phase-gated delivery: requirements, design, build, test, deploy, each gate signed off before the next.","Suits fixed-scope regulatory work. Weakness is late feedback and expensive late change."],
+["PM","PM frameworks","Agile","Iterative value-driven delivery with short feedback loops and adaptive planning.","Four values, twelve principles. Agile is the mindset; Scrum and Kanban are implementations."],
+["PM","PM frameworks","Scrum","Framework with fixed sprints, three roles, five events and three artefacts.","Roles: PO, Scrum Master, Developers. Artefacts: Product Backlog, Sprint Backlog, Increment."],
+["PM","PM frameworks","Kanban","Continuous flow method visualising work on a board with WIP limits and flow metrics.","No sprints. Metrics are lead time, cycle time and throughput. Ideal for support and ops teams."],
+["PM","PM frameworks","SAFe","Scaled Agile Framework coordinating multiple teams as an Agile Release Train toward a Program Increment.","PI Planning every 8 to 12 weeks. Hierarchy: Epic, Capability, Feature, Story."],
+["PM","PM frameworks","Hybrid (Water-Scrum-Fall)","Waterfall governance at the front and back with Agile execution sprints in the middle.","The realistic enterprise model, and the one you have actually run at Cognizant for Zurich."],
+["PM","PM frameworks","Certifications (PMP/CSM/SAFe)","PMP covers process and knowledge-area depth. CSM covers Scrum fundamentals. SAFe certifies scaled Agile roles.","Say which you hold or are pursuing, then tie it to how you actually run delivery day to day."],
+["PM","Agile ceremonies","Sprint Planning","The team selects backlog items, estimates effort and commits to a sprint goal.","Input is a refined backlog, output is sprint backlog plus goal. Timebox two hours per sprint week."],
+["PM","Agile ceremonies","Daily Stand-up","Fifteen-minute daily sync covering progress, plan and blockers.","It's a team coordination event, not a status report delivered upward to the manager."],
+["PM","Agile ceremonies","Sprint Review","Demo of the increment to stakeholders, gathering feedback that reshapes the backlog.","A feedback loop, not sign-off theatre. The PO accepts or rejects against acceptance criteria."],
+["PM","Agile ceremonies","Retrospective","The team inspects its own process and commits to concrete improvement actions.","Start/Stop/Continue or 4Ls. Every retro must produce owned, dated actions or it's just venting."],
+["PM","Agile ceremonies","Backlog Refinement","Ongoing work to clarify, split, estimate and order upcoming backlog items.","Keep two sprints of ready work. A Definition of Ready prevents mid-sprint discovery."],
+["PM","Agile ceremonies","Product Owner","Owns the what and the why: vision, backlog priority, acceptance and value trade-offs.","The single accountable owner of value. Your Copilot Studio and ZAPI work sits squarely here."],
+["PM","Agile ceremonies","Scrum Master","Servant leader who protects the process, removes impediments and coaches the team.","Not a project manager. Owns how the team works, not what the team builds."],
+["PM","Program & portfolio","Project vs Program vs Portfolio","A project delivers an output. A program coordinates related projects for an outcome. A portfolio aligns investment to strategy.","Programs manage inter-project dependencies and benefits; projects manage scope, time and cost."],
+["PM","Program & portfolio","PMO","Project Management Office providing standards, governance, tooling, reporting and assurance.","Three models: supportive, controlling, directive. Know which one you actually operated under."],
+["PM","Program & portfolio","RAID Log","Central log of Risks, Assumptions, Issues and Dependencies with owners, dates and status.","Reviewed weekly, escalated to steering. Issues are risks that have already materialised."],
+["PM","Program & portfolio","Critical Path Method","Network analysis finding the longest chain of dependent tasks, which sets minimum project duration.","Any slip on the critical path slips the project. Float is the slack on non-critical tasks."],
+["PM","Program & portfolio","Dependency Management","Identifying, sequencing and actively managing internal and cross-team dependencies.","Name an owner and a date for every dependency. Unowned dependencies are how programs slip."],
+["PM","Consulting delivery","Statement of Work (SOW)","Contract defining scope, deliverables, timeline, acceptance criteria, assumptions and commercial terms.","The SOW is your scope defence. If it isn't in the SOW it needs a change request, full stop."],
+["PM","Consulting delivery","T&M vs Fixed Price","Time and Materials bills actual effort with flexible scope. Fixed Price sets one price for defined scope, putting delivery risk on the vendor.","Fixed Price demands tight scope and change control. Hybrid: fixed baseline, T&M for change requests."],
+["PM","Consulting delivery","Delivery Governance","The structure of forums, cadences, roles, metrics and decision rights that keep delivery on track.","Three layers: daily team, weekly delivery, monthly steering. Define escalation thresholds up front."],
+["PM","Consulting delivery","Steering Committee","The senior decision forum of client and vendor executives that owns strategic direction, funding, scope approvals, escalated risks and go/no-go calls. Typically chaired by the client sponsor and attended by the delivery lead, account lead and key business owners.","Runs monthly or fortnightly. Bring decisions, not narration: RAG status, top three risks, change requests for approval, and the specific decisions you need today. Golden rule — never surprise the committee. Pre-socialise bad news one to one with members before the meeting so nobody hears it first in the room. Come with options and a recommendation, not just a problem."],
+["PM","Consulting delivery","Change Request Process","Formal path for assessing, pricing, approving and re-baselining any change to agreed scope.","Impact assess cost, schedule, risk and resources. Nothing starts before written approval."],
+["PM","Consulting delivery","Escalation Management","Defined thresholds and paths for raising issues to the right level at the right moment.","Escalate early and bring options, not just problems. Late escalation is what destroys client trust."],
+["PM","Stakeholder & client","Stakeholder Mapping","Classifying stakeholders by power and interest, then setting an engagement approach for each quadrant.","High power and high interest: manage closely. Low and low: monitor. Refresh the map as the program evolves."],
+["PM","Stakeholder & client","RACI Matrix","Assigns Responsible, Accountable, Consulted and Informed per activity or deliverable.","Exactly one Accountable per row. Confusing A and R is the single most common RACI failure."],
+["PM","Stakeholder & client","Executive Status Reporting","Concise upward reporting on status, risks, decisions needed and value delivered.","One page: RAG, milestones, top risks, decisions required. Executives read the first five lines."],
+["PM","Stakeholder & client","Conflict Resolution","Surfacing and resolving disagreements between teams, vendors or stakeholders constructively.","Separate the people from the problem, anchor on shared objectives and documented facts."],
+["PM","Risk & financial","Risk Register","Log of risks with owner, probability, impact, score, mitigation plan and trigger date.","Score equals probability times impact. Every risk needs a named owner and a review date."],
+["PM","Risk & financial","Risk Response Strategies","Avoid, Mitigate, Transfer and Accept for threats; Exploit, Enhance, Share and Accept for opportunities.","Know all four threat responses by name — a very common PMP-style quick-fire question."],
+["PM","Risk & financial","Budget & Forecast","Baseline budget plus a rolling forecast of cost to complete, tracked against actuals.","Estimate at Completion is the number executives care about, not how much you've spent so far."],
+["PM","Risk & financial","Earned Value Management","Integrates scope, schedule and cost: EV is value earned, PV is planned value, AC is actual cost.","SPI equals EV over PV, CPI equals EV over AC. Anything below 1 means behind or over."],
+["PM","Risk & financial","Utilization & Margin","Utilization is billable hours over available hours. Margin is revenue minus delivery cost.","Core consulting economics. Bench time and unbilled overruns are the two margin killers."],
+["PM","Azure governance","Cloud Adoption Framework","Microsoft's end-to-end guidance across Strategy, Plan, Ready, Adopt, Govern and Manage.","CAF is the programme playbook; the Well-Architected Framework is the architecture quality bar."],
+["PM","Azure governance","Well-Architected Framework","Five pillars: Reliability, Security, Cost Optimization, Operational Excellence and Performance Efficiency.","Run WAF reviews at design and pre-go-live gates, and feed the findings into the risk register."],
+["PM","Azure governance","Landing Zone","A pre-configured, governed Azure environment with identity, network, policy and management baselines ready to use.","Enterprise-scale landing zones accelerate onboarding and enforce guardrails from day one."],
+["PM","Azure governance","FinOps / Cloud Cost Governance","Financial accountability for cloud spend through tagging, budgets, rightsizing, reservations and showback.","Reservations and savings plans cut 30 to 60%. Tag discipline is what makes showback possible."],
+["PM","Azure governance","Azure DevOps (for PM)","Boards, Repos, Pipelines, Test Plans and Artifacts supporting planning, traceability and CI/CD governance.","Boards give an audit trail from epic to commit to release — valuable evidence in regulated delivery."],
+["PM","AI project delivery","AI Project Lifecycle","Problem framing, data discovery, model selection, build, evaluate, deploy, monitor and retrain.","Unlike classic software it loops heavily between evaluate and build. Plan and budget for that iteration."],
+["PM","AI project delivery","Responsible AI Governance","Policies and review gates covering fairness, transparency, privacy, accountability and human oversight.","Stand up an AI review board and map controls to EU AI Act risk tiers to future-proof the programme."],
+["PM","AI project delivery","MLOps","Practices for versioning, deploying, monitoring and retraining models reliably in production.","Model registry, drift monitoring, automated retraining. LLMOps adds eval suites and prompt versioning."],
+["PM","AI project delivery","Change Management for AI Adoption","Preparing people and process for AI-enabled ways of working through training, comms, incentives and role redesign.","Adoption, not build, is where most AI programmes fail. Budget for enablement as a named line item."],
+["PM","AI project delivery","AI ROI & Cost Management","Quantifying benefit — time saved, deflection, error reduction — against model, infrastructure and governance cost.","Baseline before you build. Without a pre-measure you can never credibly prove the post-measure."],
+["PM","AI project delivery","Build vs Buy (AI)","The choice between vendor API, fine-tuned foundation model, packaged SaaS or fully custom build.","Decide on differentiation, data sensitivity and total cost. Most start with buy and specialise later."],
+["PM","Resource & quality","Resource & Capacity Planning","Forecasting demand against available skills, managing ramp and levelling across the portfolio.","Plan for ramp curves and leave. Assuming 100% allocation is a planning error, not a stretch goal."],
+["PM","Resource & quality","Quality Management","Defining quality standards, favouring prevention over inspection, and driving continuous improvement.","Defect leakage rate and rework percentage are the metrics that expose real quality, not test pass rate."],
+["PM","Resource & quality","Vendor / Third-Party Management","Managing subcontractors and product vendors against SLAs, contracts and escalation paths.","Their delay is still your delay to the client. Track vendor dependencies inside your own RAID log."],
+["PM","Resource & quality","Onboarding & Ramp-up","Getting new team members productive fast through access, context, buddying and staged responsibility.","Ramp cost is real and quantifiable. Raise it explicitly when renegotiating timelines after team changes."],
+["PM","Delivery metrics","Program Delivery KPIs","Velocity, predictability, defect density, cycle time, milestone adherence and cost variance.","Pick four to six that actually drive behaviour. Too many KPIs means nobody acts on any of them."],
+["PM","Delivery metrics","Client Satisfaction (CSAT/NPS)","CSAT measures satisfaction with a specific engagement. NPS measures likelihood to recommend.","Track the trend, not the absolute score. A falling CSAT is an early warning of renewal risk."],
+["PM","Delivery metrics","On-Time / On-Budget Tracking","Milestone adherence and cost variance measured against the approved baseline.","Always report transparently against re-baselined plans, never quietly against the original one."],
+["PM","AP competencies","Role Expectations","An Associate Principal owns delivery outcomes, client relationship depth, commercial health and people development.","The bridge between delivery leadership and account growth. Show both P&L awareness and delivery credibility."],
+["PM","AP competencies","Presales & Proposals","Contributing to RFP responses, solutioning, effort estimation and pricing strategy during bids.","Even informal estimation and solutioning counts as presales. Name the specific deals you shaped."],
+["PM","AP competencies","Team Leadership & Mentoring","Building, coaching and retaining delivery teams while growing successors and technical depth.","Concrete beats adjectives: who did you promote, and what specifically did you do to get them there?"],
+["PM","AP competencies","Practice Building","Growing a capability through offerings, reusable assets, accelerators, hiring and thought leadership.","KaryoSpace is your evidence here — you built an enterprise AI product end to end, independently."],
+["PM","AP competencies","Trusted Advisor Mindset","Advising in the client's long-term interest, including challenging their assumptions and proposed scope.","Best story is a time you told a client no, and the relationship got stronger because of it."],
+["PM","AP competencies","Negotiation & Commercial Conversations","Handling scope, rate, timeline and change request negotiations while protecting both margin and relationship.","Anchor on value and options, never purely on price. Always define your walk-away position first."],
+["PM","Behavioral (STAR)","STAR Method","Situation, Task, Action, Result — the structure for answering behavioural questions.","Spend most of your time on Action and Result, and always quantify the Result."],
+["PM","Behavioral (STAR)","Tell Me About Yourself pitch","A two-minute narrative covering current role, relevant scope, signature achievements and why this role now.","Present, past, future. End by explicitly connecting yourself to the role you're interviewing for."],
+["PM","Behavioral (STAR)","Q: Handling Scope Creep","Tests whether you control scope through governance or silently absorb it and blow the margin.","AD-RIP story: established the CR process and weekly governance, delivered on time with zero disruption."],
+["PM","Behavioral (STAR)","Q: Difficult Stakeholder","Tests emotional intelligence, influence without authority and escalation judgement.","Listen, isolate the real concern, find shared ground, and escalate only when you have options in hand."],
+["PM","Behavioral (STAR)","Q: Missed Deadline / At-Risk Program","Tests early detection, transparency and recovery planning rather than blame allocation.","Show the leading indicator you spotted, the replan you drove and the sign-off you secured."],
+["PM","Behavioral (STAR)","Q: Team Conflict","Tests facilitation and fairness when team members disagree openly.","Address it directly and privately first, anchor on shared goals and data, then agree a decision rule."],
+["PM","Behavioral (STAR)","Q: Failure & Lesson Learned","Tests self-awareness and whether the lesson actually changed your subsequent behaviour.","Pick a real failure with real cost, then name the specific practice you changed afterwards."],
+["PM","Resume scenarios","ZAPI Portal — Copilot ROI Story","GenAI acceleration on Zurich's API portal enabling natural-language querying for delivery and business teams.","Lead with the business metric, then the architecture, then the governance you wrapped around it."],
+["PM","Resume scenarios","Cloud 2.0 — Azure OpenAI Legacy Analysis","Used Azure OpenAI to analyse and document legacy codebases, accelerating modernisation assessment.","Strong AI-applied-to-delivery story: cut analysis effort and de-risked migration scoping."],
+["PM","Resume scenarios","Mainframe Rehost — Zero-Downtime Migration","Migrated mainframe workloads to cloud using phased cutover with no business interruption.","Emphasise cutover planning, rollback design, change freeze windows and the hypercare period."],
+["PM","Resume scenarios","AD-RIP — 40+ App Migration","Coordinated migration of over forty applications across teams and time zones with zero disruption.","Dependency sequencing and disciplined change control are the transferable lessons here."],
+["PM","Resume scenarios","ZAPI Optimization — Java to Spring Boot","Modernised legacy Java services to Spring Boot, improving performance and maintainability.","Quantify it: throughput gain, latency reduction, or maintenance and defect cost reduction."],
+["PM","Resume scenarios","Reinsurance Suite — Leading a 15+ Team","Led a fifteen-plus engineering team delivering reinsurance platform capability for Zurich NA.","Use this for people-leadership questions: how you structured, coached and retained the team."],
+["PM","Resume scenarios","Data Center Exit — Multi-Cloud & Security","Exited on-premises datacenter capacity with multi-cloud placement and full security controls.","Ideal for risk management and stakeholder alignment questions at genuine programme scale."],
+["PM","Resume scenarios","Your Real Tell Me About Yourself","Nearly ten years at Cognizant supporting Zurich NA, TPM and Product Owner scope, 30+ engineers, AI acceleration, plus KaryoSpace built solo.","Land three things: delivery scale, AI credibility, and the ability to independently build and ship."],
+];
+const MM={};MODULES.forEach(m=>MM[m.k]=m);
+let mod="ALL",sec="ALL";
+const $=id=>document.getElementById(id);
+
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function hl(s,q){
+  s=esc(s);
+  if(!q)return s;
+  const safe=q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  return s.replace(new RegExp('('+safe+')','gi'),'<mark>$1</mark>');
+}
+
+function filtered(){
+  const q=$('q').value.toLowerCase().trim();
+  return R.filter(r=>{
+    if(mod!=="ALL"&&r[0]!==mod)return false;
+    if(sec!=="ALL"&&r[1]!==sec)return false;
+    if(!q)return true;
+    return (r[2]+' '+r[3]+' '+r[4]+' '+r[1]+' '+MM[r[0]].l).toLowerCase().includes(q);
+  });
+}
+
+function render(){
+  const q=$('q').value.trim();
+  $('clr').style.display=q?'block':'none';
+  const f=filtered();
+  $('meta').innerHTML=`Showing <b>${f.length}</b> of ${R.length} entries`;
+
+  if(!f.length){
+    const msg='<div class="empty"><b>No matches</b>Try a shorter term, or clear the module filter.</div>';
+    $('tb').innerHTML=`<tr><td colspan="5">${msg}</td></tr>`;
+    $('cards').innerHTML=msg;
+    return;
+  }
+
+  $('tb').innerHTML=f.map(r=>`<tr>
+    <td><span class="term">${hl(r[2],q)}</span></td>
+    <td><span class="tag t-${r[0]}">${MM[r[0]].l}</span></td>
+    <td><span class="sect">${hl(r[1],q)}</span></td>
+    <td class="def">${hl(r[3],q)}</td>
+    <td><div class="tip">${hl(r[4],q)}</div></td>
+  </tr>`).join('');
+
+  $('cards').innerHTML=f.map(r=>`<div class="card">
+    <div class="card-h"><div class="card-t">${hl(r[2],q)}</div><span class="tag t-${r[0]}">${MM[r[0]].l}</span></div>
+    <div class="card-s">${hl(r[1],q)}</div>
+    <div class="card-d">${hl(r[3],q)}</div>
+    <div class="card-tip">${hl(r[4],q)}</div>
+  </div>`).join('');
+}
+
+function chips(){
+  $('chips').innerHTML=
+    `<button class="chip${mod==='ALL'?' on':''}" data-k="ALL" onclick="setMod('ALL')">All<span class="n">${R.length}</span></button>`+
+    MODULES.map(m=>`<button class="chip${mod===m.k?' on':''}" data-k="${m.k}" onclick="setMod('${m.k}')">${m.l}<span class="n">${R.filter(r=>r[0]===m.k).length}</span></button>`).join('');
+}
+
+function secs(){
+  const el=$('secs');
+  if(mod==="ALL"){el.style.display='none';return;}
+  el.style.display='flex';
+  const list=[...new Set(R.filter(r=>r[0]===mod).map(r=>r[1]))];
+  el.innerHTML=`<button class="sec${sec==='ALL'?' on':''}" onclick="setSec('ALL')">All sections</button>`+
+    list.map(s=>`<button class="sec${sec===s?' on':''}" onclick='setSec(${JSON.stringify(s)})'>${s}</button>`).join('');
+}
+
+function setMod(k){mod=k;sec="ALL";chips();secs();render();}
+function setSec(s){sec=s;secs();render();}
+
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  $('tgl-l').textContent = t==='dark' ? 'Light' : 'Dark';
+  try{localStorage.setItem('ct-theme',t);}catch(e){}
+}
+applyTheme(document.documentElement.getAttribute('data-theme')||'dark');
+$('tgl').addEventListener('click',()=>{
+  applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+});
+
+$('q').addEventListener('input',render);
+$('clr').addEventListener('click',()=>{$('q').value='';$('q').focus();render();});
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&document.activeElement!==$('q')){e.preventDefault();$('q').focus();}
+  if(e.key==='Escape'){$('q').value='';render();$('q').blur();}
+});
+
+chips();secs();render();
+</script>
+</body>
+</html>
